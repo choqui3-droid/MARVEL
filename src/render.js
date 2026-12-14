@@ -9,8 +9,8 @@ const FPS = 30;
   const browser = await chromium.launch({ args: ['--disable-gpu-vsync'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('console', m => console.log('[page]', m.text())); page.on('pageerror', e => console.log('[err]', e.message));
-  await page.goto('file://' + path.join(__dirname, 'art/index.html'));
-  const tl = JSON.parse(fs.readFileSync(path.join(__dirname, 'art/timeline.json')));
+  await page.goto('file://' + path.join(__dirname, 'art', process.env.PAGE || 'index.html'));
+  const tl = JSON.parse(fs.readFileSync(path.join(__dirname, 'art', process.env.TL || 'timeline.json')));
   await page.evaluate(tl => window.init(tl), tl);
   const grab = async t => { await page.evaluate(t => window.renderFrame(t), t); const d = await page.evaluate(() => document.getElementById('c').toDataURL('image/jpeg', 0.93)); return Buffer.from(d.split(',')[1], 'base64'); };
   if (mode === 'stills') {

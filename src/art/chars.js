@@ -95,7 +95,7 @@ function steveHead(o = {}) {
   const turn = o.turn ?? 0, c = turn * 34, ld = o.lightDir ?? 1, rim = o.rim || 'rgba(140,215,255,.95)';
   // cuello
   shape(`M -62,90 L -70,230 L 70,230 L 62,90 Z`, STEVE.navyD, 5);
-  drawFace({ turn, skin: STEVE.skin, shadow: STEVE.shadow, rim, lightDir: ld, iris: '#3f7cc0', anger: o.anger ?? 0.7, lookX: o.lookX ?? 0, lookY: o.lookY ?? 0, cleft: true, browUp: o.browUp, top: -150 });
+  drawFace({ turn, skin: STEVE.skin, shadow: STEVE.shadow, rim, lightDir: ld, iris: '#3f7cc0', anger: o.anger ?? 0.7, lookX: o.lookX ?? 0, lookY: o.lookY ?? 0, cleft: true, browUp: o.browUp, top: -150, ...(o.face || {}) });
   // casco
   const hp = P(`M -128,80 L -126,-50 C -124,-150 -74,-200 ${c * 0.3},-204 C 74,-200 124,-150 126,-50 L 128,80 C 120,94 104,94 98,80 L 94,-30 C 88,-54 60,-66 ${c * 0.8},-68 C -60,-66 -88,-54 -94,-30 L -98,80 C -104,94 -120,94 -128,80 Z`);
   fillP(hp, lg(-120, -200, 120, 80, [[0, STEVE.navyL], [0.45, STEVE.navy], [1, STEVE.navyD]]));
@@ -270,13 +270,14 @@ function buckyHead(o = {}) {
   const t = o.t || 0, ld = o.lightDir ?? 1;
   buckyHair(true, t);
   shape(`M -58,90 L -64,240 L 64,240 L 58,90 Z`, '#15171c', 5);
-  drawFace({ turn: 0, skin: BUCKY.skin, shadow: BUCKY.shadow, rim: o.rim || 'rgba(255,150,70,.95)', lightDir: ld, iris: '#6b8aa3', anger: 1.25, lookX: o.lookX ?? 0, lookY: 0.1, browCol: '#16110e', browThick: 13, top: -150, open: 0.82,
+  drawFace({ turn: 0, skin: BUCKY.skin, shadow: BUCKY.shadow, rim: o.rim || 'rgba(255,150,70,.95)', lightDir: ld, iris: '#6b8aa3', anger: o.anger ?? 1.25, lookX: o.lookX ?? 0, lookY: o.lookY ?? 0.1, mouthOpen: o.mouthOpen, mouthDown: o.mouthDown, browCol: '#16110e', browThick: 13, top: -150, open: o.open ?? 0.82,
     extraShade: () => { // pintura negra alrededor de los ojos
-      ctx.globalAlpha = 0.92; fillP(P(`M -120,-52 C -60,-62 60,-62 120,-52 C 126,-20 118,10 100,14 C 60,18 30,6 0,10 C -30,6 -60,18 -100,14 C -118,10 -126,-20 -120,-52 Z`), '#14100e'); ctx.globalAlpha = 1;
-      ctx.globalAlpha = 0.5; fillP(P(`M -110,10 C -104,36 -96,44 -88,60 L -76,14 Z M 110,10 C 104,36 96,44 88,60 L 76,14 Z`), '#14100e'); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.92 * (o.paint ?? 1); fillP(P(`M -120,-52 C -60,-62 60,-62 120,-52 C 126,-20 118,10 100,14 C 60,18 30,6 0,10 C -30,6 -60,18 -100,14 C -118,10 -126,-20 -120,-52 Z`), '#14100e'); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.5 * (o.paint ?? 1); fillP(P(`M -110,10 C -104,36 -96,44 -88,60 L -76,14 Z M 110,10 C 104,36 96,44 88,60 L 76,14 Z`), '#14100e'); ctx.globalAlpha = 1;
     } });
   // brillo intimidante en los ojos
   if (o.eyeGlow) { glow(-46, -18, 40, 'rgba(180,220,255,.5)', o.eyeGlow); glow(46, -18, 40, 'rgba(180,220,255,.5)', o.eyeGlow); }
+  if (o.mask !== false) {
   // máscara táctica
   const m = P(`M -104,18 C -70,6 -30,4 0,4 C 30,4 70,6 104,18 C 110,60 100,110 70,140 C 46,164 20,172 0,172 C -20,172 -46,164 -70,140 C -100,110 -110,60 -104,18 Z`);
   fillP(m, lg(-100, 0, 100, 170, [[0, '#3a3e48'], [0.4, '#16181e'], [1, '#050608']]));
@@ -287,6 +288,7 @@ function buckyHead(o = {}) {
   });
   ink(m, 6);
   [-1, 1].forEach(s => { ink(P(`M ${s * 104},30 L ${s * 132},10`), 12); ink(P(`M ${s * 100},110 L ${s * 130},90`), 10); });
+  }
   buckyHair(false, t);
 }
 function metalArmSeg(d, lightX = 1) {
