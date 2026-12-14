@@ -1,5 +1,6 @@
-"""Diseño sonoro sintetizado (numpy/scipy) y mezcla con la voz.
-Eventos sincronizados con los tiempos de palabra de words.json."""
+"""Diseño sonoro sintetizado (numpy/scipy) y mezcla con la voz (v2).
+Eventos sincronizados con words.json y con el programa visual build/schedule.json
+(golpes de cámara, viñetas pop-up, onomatopeyas). Incluye percusión de tráiler a 130 BPM."""
 import json, sys, numpy as np
 from scipy import signal
 from scipy.io import wavfile
@@ -7,7 +8,8 @@ from scipy.io import wavfile
 SR = 48000
 B = sys.argv[1] if len(sys.argv) > 1 else 'build'
 D = json.load(open(f'{B}/words.json'))
-TOTAL = D['total'] + 2.4
+S = json.load(open(f'{B}/schedule.json'))
+TOTAL = S['total']
 N = int(TOTAL * SR)
 rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)
@@ -20,8 +22,7 @@ def wt(w, n=1):
             if c == n: return x['s']
     raise KeyError(w)
 
-A = D['acts']
-BOUNDS = [A[2]['start'] - .2, A[4]['start'] - .2, A[5]['start'] - .2, A[6]['start'] - .2, A[7]['start'] - .2]
+BOUNDS = S['bounds'][1:6]
 
 def tt(d): return np.arange(int(d * SR)) / SR
 def env(n, a, r, curve=4):
@@ -128,10 +129,9 @@ for i, f in enumerate(roots):
     tt_ = pad_t[m]; fade = np.clip(np.minimum(tt_ - (a - 0.5), (b + 0.5) - tt_), 0, 1)
     pad[m] += fade * sum(np.sin(2 * np.pi * f * h * tt_ + h) * g for h, g in [(1, 1), (1.5, .5), (2, .35), (3, .15)])
 pad = lp(pad, 1200) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.12 * pad_t))
-put(norm(pad), 0, 0.10)
+put(norm(pad), 0, 0.06)
 
 # --- eventos ---
-for b in BOUNDS: put(whoosh(0.65), b - 0.25, 0.55, 0.3)
 put(whoosh(0.5, 200, 3000), 0.05, 0.4, -0.3)
 put(boom(1.8, 60), 0.45, 0.55)                        # golpe del título
 for k in range(12):                                   # truenos de la portada (mismos rayos que el video)
@@ -168,6 +168,59 @@ put(crackle(TOTAL - wt('Iron') + 0.5, 0.03), wt('Iron') - 0.5, 0.35)
 put(boom(2.6, 40, 0.9), wt('Iron'), 0.7)
 put(boom(2.5, 32, 1.0), wt('Porque') + 0.9, 0.6)
 
+# --- cambio de personaje: whoosh rápido + impacto grave ---
+for i, b in enumerate(BOUNDS):
+    put(whoosh(0.32, 500, 7000), b - 0.2, 0.6, (-1) ** i * 0.4)
+    put(boom(2.2, 42, 0.9), b, 0.85)
+
+# --- onomatopeyas y viñetas pop-up ---
+def zap(d=0.35):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = np.sign(np.sin(2 * np.pi * (900 + 600 * np.sin(2 * np.pi * 37 * t)) * t)) * 0.4 + hp(rng.standard_normal(n), 2500) * (rng.random(n) < 0.25)
+    return norm(x * env(n, 0.003, d * 0.5, 4))
+for p in S['pops']:
+    if p['type'] == 'inset': put(whoosh(0.28, 800, 9000), p['t'] - 0.05, 0.28, 0.5 if p['scene'] % 2 else -0.5); continue
+    w = (p['word'] or '').upper()
+    if any(k in w for k in ('BOOM', 'BAM')): put(boom(1.2, 70, 1.0), p['t'], 0.5)
+    elif any(k in w for k in ('CRACK', 'KRAK')): put(shatter(0.7), p['t'], 0.35); put(boom(0.6, 90, 1.0), p['t'], 0.35)
+    elif any(k in w for k in ('SLASH', 'SNIKT', 'SHING')): put(metal_ring(0.9, 2800), p['t'], 0.4)
+    elif any(k in w for k in ('ZAP', 'FZZT', 'BZZ')): put(zap(), p['t'], 0.35)
+    else: put(whoosh(0.5, 200, 6000), p['t'] - 0.1, 0.45)
+# rayos que cruzan la viñeta (mismo generador que el video)
+for slot in range(int(TOTAL / 0.8)):
+    if mulberry(slot * 31 + 7)() >= 0.45: put(zap(0.18), slot * 0.8, 0.14, (slot % 3 - 1) * 0.6)
+# cierre en suspenso
+pe = D['words'][-1]['e'] + 0.25
+put(boom(4.0, 30, 1.0), pe, 1.0); put(shimmer(2.5, 440), pe, 0.3)
+
+# --- percusión cinematográfica de tráiler a 130 BPM ---
+BPM = 130; beat = 60 / BPM
+def taiko(f=55, d=0.9):
+    t = tt(d); fr = f * (1 + 0.8 * np.exp(-t * 30))
+    return norm(np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t * 5) + lp(rng.standard_normal(len(t)), 600) * np.exp(-t * 25) * 0.5)
+def snare(d=0.35):
+    t = tt(d); return norm(bp(rng.standard_normal(len(t)), 900, 6000, 2) * np.exp(-t * 18) + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 25) * 0.6)
+def tick(d=0.06):
+    t = tt(d); return norm(hp(rng.standard_normal(len(t)), 7000) * np.exp(-t * 80))
+K, Tl, Sn, Tk = taiko(52), taiko(95, 0.5), snare(), tick()
+drums = np.zeros(N)
+def dput(x, t0, g):
+    i = int(t0 * SR); x = x[:max(0, N - i)]; drums[i:i + len(x)] += g * x
+nb = int(TOTAL / beat)
+for k in range(nb):
+    t0 = k * beat; bar, pos = divmod(k, 4)
+    if pos in (0, 2): dput(K, t0, 1.0)
+    if pos == 1 and bar % 2: dput(K, t0 + beat / 2, 0.7)
+    if pos == 3: dput(Sn, t0, 0.5); dput(Tl, t0 + beat / 2, 0.6)
+    for e in (0, 0.5): dput(Tk, t0 + e * beat, 0.18 + 0.1 * (e == 0))
+    if bar % 4 == 3 and pos == 3:  # redoble cada 4 compases
+        for r in range(4): dput(Tl, t0 + r * beat / 4, 0.5 + r * 0.12)
+# bajo pulsante en corcheas
+bt = tt(TOTAL); root = np.where(bt < BOUNDS[2], 36.7, np.where(bt < BOUNDS[4], 41.2, 32.7))
+bass = np.sign(np.sin(2 * np.pi * np.cumsum(root) / SR)) * (0.5 + 0.5 * np.cos(2 * np.pi * bt / (beat / 2))) ** 3
+drums += lp(bass, 220) * 0.35
+drums[int(pe * SR):] *= 1.3  # el pulso sube en el cierre
+
 # --- mezcla con la voz (sidechain suave) ---
 sr, v = wavfile.read(f'{B}/voz.wav'); v = v.astype(np.float64) / 32768.0
 voice = np.zeros(N); voice[:len(v)] = v[:N]
@@ -176,6 +229,12 @@ duck = 1 - 0.45 * np.clip(envv / (envv.max() * 0.25), 0, 1)
 sfx_peak = max(np.max(np.abs(L)), np.max(np.abs(R)))
 L *= 0.55 / sfx_peak * duck; R *= 0.55 / sfx_peak * duck
 vo = voice / np.max(np.abs(voice)) * 0.85
+# percusión al 12 % del volumen (RMS) de la voz mientras habla
+speech = np.abs(vo) > 0.02
+v_rms = np.sqrt(np.mean(vo[speech] ** 2)); d_rms = np.sqrt(np.mean(drums[:len(v)] ** 2))
+drums *= 0.12 * v_rms / d_rms
+print(f'RMS voz {v_rms:.3f} | RMS percusión {np.sqrt(np.mean(drums[:len(v)] ** 2)):.3f} (ratio 0.12)')
+L += drums; R += drums
 mixL, mixR = np.tanh((vo + L) * 1.1) / np.tanh(1.1), np.tanh((vo + R) * 1.1) / np.tanh(1.1)
 out = np.stack([mixL, mixR], 1)
 fade = int(0.6 * SR); out[-fade:] *= np.linspace(1, 0, fade)[:, None]

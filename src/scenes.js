@@ -11,7 +11,11 @@ function camLayer(c, f, fn) {
   ctx.translate(-PW / 2, -PH / 2);
   fn(); ctx.restore();
 }
-function kb(lt, d, a, b) { const k = ease(lt / d); return { z: lerp(a[0], b[0], k), x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), r: lerp(a[3] || 0, b[3] || 0, k), sx: 0, sy: 0 }; }
+function kb(lt, d, a, b) {
+  const k = ease(lt / d), p = punch(CUR_T);
+  return { z: lerp(1.0, 1.18, k) + p.z, x: lerp(a[1], b[1], k) + Math.sin(CUR_T * 1.9) * 6, y: lerp(a[2], b[2], k) + Math.cos(CUR_T * 1.5) * 5,
+    r: lerp(a[3] || 0, b[3] || 0, k) + p.r + Math.sin(CUR_T * 1.1) * 0.006, sx: p.sx, sy: p.sy };
+}
 function shake(c, T, t0, amp, dur = 0.6) { const k = clamp(1 - (T - t0) / dur); if (T >= t0 && k > 0) { c.sx += Math.sin(T * 91) * amp * k; c.sy += Math.cos(T * 77) * amp * k; } }
 
 // Estrellas
@@ -103,7 +107,7 @@ function cosmicTree(g, T) {
   for (const b of TREE) {
     const k = clamp((g - b.t0) / (b.t1 - b.t0)); if (k <= 0) continue;
     const x2 = lerp(b.x, b.x2, k), y2 = lerp(b.y, b.y2, k), cx = lerp(b.x, b.cx, k), cy = lerp(b.y, b.cy, k);
-    const pulse = 0.75 + 0.25 * Math.sin(T * 3 + b.y * 0.02);
+    const pulse = 0.65 + 0.35 * Math.sin(T * 8 + b.y * 0.03 + b.x * 0.01);
     ctx.globalAlpha = pulse; glow(GRN, 18); ctx.strokeStyle = '#00d27a'; ctx.lineWidth = b.w * 2.2;
     ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
     ctx.strokeStyle = '#d9ffec'; ctx.lineWidth = Math.max(1, b.w * 0.6); ctx.stroke();
@@ -112,7 +116,7 @@ function cosmicTree(g, T) {
   ctx.restore(); noGlow();
 }
 function scene2(lt, d, T) {
-  const c = kb(lt, d, [1.0, 0, 30], [1.12, 0, -20]);
+  const c = kb(lt, d, [1.0, 0, 20], [1.12, 0, 42]);
   shake(c, T, EV.loki, 10, 0.5);
   const lit = smooth(EV.loki - 0.2, EV.loki + 0.5, T);
   const g = smooth(EV.sost, EV.vivir + 0.5, T);
@@ -139,11 +143,11 @@ function scene2(lt, d, T) {
     if (lit < 0.99) silhouette(() => drawLoki(T, { lit: 0 }), GRN, 40);
     if (lit > 0.01) { ctx.globalAlpha = lit; drawLoki(T, { lit }); ctx.globalAlpha = 1; }
     // hilos del tiempo desde las manos hacia el árbol
-    const ha = Math.sin(T * 1.1) * 8;
+    const ha = Math.sin(T * 3) * 12;
     if (lit > 0.05) {
       ctx.save(); ctx.lineCap = 'round'; glow(GRN, 20);
       for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
-        const hx = s * 266, hy = 58 + ha * s; const tx = s * (120 + i * 50) + Math.sin(T * 2 + i) * 20, ty = -330 - i * 18 + Math.cos(T * 1.7 + i) * 15;
+        const hx = s * 266, hy = 58 + ha * s; const tx = s * (120 + i * 50) + Math.sin(T * 5 + i) * 34, ty = -330 - i * 18 + Math.cos(T * 4 + i) * 26;
         const k = clamp(lit * 1.2 - i * 0.06) * (0.5 + 0.5 * smooth(EV.sost - 2, EV.sost + 1, T));
         ctx.globalAlpha = 0.85; ctx.strokeStyle = i % 2 ? '#7dffc4' : GRN; ctx.lineWidth = 3.5 - i * 0.3;
         ctx.beginPath(); ctx.moveTo(hx, hy);
@@ -282,7 +286,8 @@ function scene4(lt, d, T) {
   camLayer(c, 1.0, () => {
     ctx.save(); ctx.translate(385, 220); ctx.scale(0.92, 0.92);
     drawStrange(T, { eye3: e3 });
-    mandala(-246, 186, 98, T * 1.6, 0.95); mandala(246, 186, 98, -T * 1.6, 0.95);
+    const mr = 98 + 7 * Math.sin(T * 9); mandala(-246, 186, mr, T * 5.5, 0.95); mandala(246, 186, mr, -T * 5.5, 0.95);
+    mandala(0, -230, 60 + 4 * Math.sin(T * 7), T * 3, 0.35 * e3);
     sparks(-246, 186, T, Math.floor(T / 0.7) * 0.7, 10, '#ffb347', Math.floor(T / 0.7), 140, 0.7);
     sparks(246, 186, T, Math.floor(T / 0.7) * 0.7 + 0.35, 10, '#ffb347', Math.floor(T / 0.7) + 50, 140, 0.7);
     ctx.restore();
@@ -307,7 +312,8 @@ function scene5(lt, d, T) {
     ctx.save(); ctx.translate(292, 262); ctx.scale(0.8, 0.8); drawDeadpool(T, { turn: -1, katana: smooth(EV.deadpool - 0.1, EV.deadpool + 0.35, T) }); ctx.restore();
     ctx.save(); ctx.translate(482, 262); ctx.scale(0.8, 0.8); drawWolverine(T, { turn: 1, claws: clamp((T - EV.wolverine) / 0.3) }); ctx.restore();
     sparks(482 + 0.8 * 240, 262 + 0.8 * (132 - 120), T, EV.wolverine, 34, '#ffe9a8', 5, 260, 1.0);
-    sparks(482 + 0.8 * 240, 262 + 0.8 * (132 - 160), T, EV.wolverine + 1.3, 20, '#ffffff', 6, 200, 0.8);
+    if (T > EV.wolverine + 0.3) { const q = Math.floor(T / 0.28); sparks(482 + 0.8 * 240, 262 + 0.8 * (132 - 170), T, q * 0.28, 14, q % 2 ? '#ffe9a8' : '#ffffff', q, 170, 0.5); sparks(482 + 0.8 * 240, 262 + 0.8 * (132 - 170), T, (q - 1) * 0.28, 14, '#ffd36b', q + 900, 170, 0.5); }
+    if (T > EV.deadpool + 0.35) { const q = Math.floor(T / 0.4); sparks(292 - 0.8 * 232, 262 + 0.8 * (150 - 280), T, q * 0.4, 6, '#ffffff', q + 300, 90, 0.4); }
   });
   onomato('¡SHING!', 120, 70, T, EV.deadpool, { size: 78, rot: -0.2, fill: '#fff', shadow: '#111', life: 2.0 });
   onomato('¡SNIKT!', 640, 80, T, EV.wolverine, { size: 96, rot: 0.15, fill: YEL, shadow: '#C8102E', life: 2.6 });
@@ -315,7 +321,7 @@ function scene5(lt, d, T) {
 
 // ---------- Escena 6: Doctor Doom ----------
 function scene6(lt, d, T) {
-  const c = kb(lt, d, [1.0, 0, 0], [1.14, 0, 20]);
+  const c = kb(lt, d, [1.0, 0, 10], [1.14, 0, 36]);
   const open = smooth(EV.scene6, EV.notar, T), emerge = smooth(EV.desde, EV.grieta2 + 0.2, T), eyes = smooth(EV.grieta2 - 0.1, EV.grieta2 + 0.3, T);
   const fists = smooth(EV.iron - 0.8, EV.iron + 0.2, T);
   shake(c, T, EV.grieta2, 12, 0.6); shake(c, T, EV.iron, 10, 0.6);
@@ -344,6 +350,13 @@ function scene6(lt, d, T) {
     ctext('PARTE 2:', -14, -32, { size: 46, fill: '#C8102E', lw: 0 });
     ctext('EL ROSTRO DE IRON MAN ➔', -14, 22, { size: 52, fill: INK, lw: 0 });
     ctx.restore();
+  }
+  // cierre en suspenso
+  if (T > EV.porqueEnd) {
+    const k = T - EV.porqueEnd, sc = easeOutBack(k / 0.3) * (1 + 0.04 * Math.sin(T * 10));
+    ctx.save(); ctx.globalAlpha = clamp(k / 0.15) * 0.5; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, PW, PH); ctx.restore();
+    ctext('CONTINUARÁ...', 385, 150, { size: 104, fill: GRN, rot: -0.06, scale: sc, lw: 16, shadow: '#000', sdx: 7, sdy: 8, glow: GRN, glowBlur: 30 });
+    if (k > 0.6) ctext('¡SÍGUEME PARA LA PARTE 2!', 385, 255, { size: 48, fill: '#fff', rot: -0.04, scale: easeOutBack((k - 0.6) / 0.3), lw: 10, shadow: '#073', sdx: 4, sdy: 5 });
   }
 }
 

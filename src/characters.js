@@ -23,21 +23,21 @@ function eye(x, y, w, h, iris, o = {}) {
 // ---------------- LOKI ----------------
 function drawLoki(t, o = {}) {
   const lit = o.lit ?? 1;           // intensidad de la magia
-  const w1 = Math.sin(t * 1.7) * 22, w2 = Math.sin(t * 1.3 + 1.2) * 30, w3 = Math.sin(t * 2.1 + 2) * 18;
+  const w1 = Math.sin(t * 3.4) * 26, w2 = Math.sin(t * 2.7 + 1.2) * 34, w3 = Math.sin(t * 4.1 + 2) * 20;
   // capa ondeando
   cel(`M -112 105 C -200 190 ${-250 + w1} 360 ${-300 - w2} 600 Q ${-150 + w3} ${560 + w1} 0 610 Q ${150 - w3} ${640 - w1} ${300 + w2} 600 C ${250 - w1} 360 200 190 112 105 Z`,
     '#0F7A43', '#06401F', '#2BBF6A', { dx: -26, dy: 10, hatch: 'rgba(0,0,0,0.25)' });
   // forro interior
   fillP(`M -100 130 C -160 220 ${-190 + w1} 380 ${-210 - w2 * 0.6} 600 L 210 600 C ${190 - w1} 380 160 220 100 130 Z`, '#0a2a18');
   // brazos alzados sosteniendo hilos
-  const ha = Math.sin(t * 1.1) * 8;
+  const ha = Math.sin(t * 3) * 12;
   for (const s of [-1, 1]) {
     limb([[s * 108, 150], [s * 200, 215], [s * 262, 75 + ha * s]], 46, '#12854A', '#0A4D2B');
     // brazal dorado
     limb([[s * 218, 186], [s * 246, 116 + ha * s]], 32, '#E3AE2A', '#9C6B0C');
     // mano
     circle(s * 266, 62 + ha * s, 27, SKIN[0], 6);
-    ctx.save(); ctx.globalAlpha = 0.9 * lit; glow(GRN, 40); circle(s * 266, 58 + ha * s, 16, '#CFFFE6'); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.9 * lit; glow(GRN, 40 + 20 * Math.sin(t * 11)); circle(s * 266, 58 + ha * s, 16 + 4 * Math.sin(t * 13 + s), '#CFFFE6'); ctx.restore();
   }
   // cabello negro largo (detrás de los hombros)
   cel('M -62 -40 C -86 40 -92 130 -84 190 L -40 150 C -44 86 -46 34 -40 4 L 40 4 C 46 34 44 86 36 136 L 72 158 C 80 110 82 40 62 -40 Z', '#14141c', '#000', '#3a3a52', { lw: 5 });
@@ -76,13 +76,19 @@ function drawLoki(t, o = {}) {
   // cuernos largos curvados
   const horn = 'M -42 -74 C -84 -124 -118 -196 -70 -286 C -78 -214 -62 -142 -14 -90 Z';
   cel(horn, '#E8B528', '#A0700C', '#FFF4B0', { dx: 14, dy: 8 }); cel(mirror(horn), '#E8B528', '#A0700C', '#FFF4B0', { dx: -14, dy: 8 });
+  // brillo pulsante que recorre los cuernos
+  if (lit > 0.05) {
+    ctx.save(); ctx.globalAlpha = lit * (0.55 + 0.45 * Math.sin(t * 9)); glow(GRN, 28); strokeP(horn, 'rgba(160,255,200,0.9)', 4); strokeP(mirror(horn), 'rgba(160,255,200,0.9)', 4); ctx.restore();
+    const u = (t * 1.6) % 1, hx = -50 + (-74 + 50) * u - 40 * Math.sin(u * Math.PI), hy = -100 + (-250 + 100) * u;
+    ctx.save(); ctx.globalAlpha = lit; glow('#fff', 25); circle(hx, hy, 7, '#fff'); circle(-hx, hy, 7, '#fff'); ctx.restore();
+  }
   strokeP('M -50 -100 C -80 -140 -92 -190 -74 -250', 'rgba(255,255,220,0.7)', 3);
   strokeP('M 50 -100 C 80 -140 92 -190 74 -250', 'rgba(255,255,220,0.7)', 3);
 }
 
 // ---------------- DOCTOR STRANGE ----------------
 function drawStrange(t, o = {}) {
-  const eye3 = o.eye3 ?? 0, f = Math.sin(t * 1.8) * 16, g = Math.sin(t * 1.4 + 1) * 22;
+  const eye3 = o.eye3 ?? 0, f = Math.sin(t * 3.6) * 20, g = Math.sin(t * 2.8 + 1) * 26;
   // capa roja de levitación (detrás)
   cel(`M -118 118 C -210 200 ${-250 + f} 380 ${-290 - g} 620 L ${290 + g} 620 C ${250 - f} 380 210 200 118 118 Z`, '#C0182A', '#6E0814', '#FF5560', { dx: -22, dy: 8, hatch: 'rgba(0,0,0,0.25)' });
   // brazos al frente conjurando
@@ -177,7 +183,7 @@ function drawDeadpool(t, o = {}) {
   cel('M -22 -8 L 22 -8 L 22 4 L -22 4 Z', '#C9A227', '#7d6212', '#FFE07a', { lw: 4 });
   const bl = new Path2D('M -7 -8 L 7 -8 L 8 -300 C 4 -320 -2 -326 -8 -330 Z');
   ctx.fillStyle = '#cfd6de'; ctx.fill(bl); ctx.fillStyle = '#ffffff'; ctx.fillRect(-2, -300, 4, 290); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(bl);
-  const sh = ((t * 0.9) % 1.6) / 1.6; if (kat > 0.5) { glow('#fff', 30); circle(0, -20 - sh * 280, 7, '#fff'); noGlow(); }
+  const sh = ((t * 2.4) % 1.2) / 1.2; if (kat > 0.5) { glow('#fff', 30); circle(0, -20 - sh * 280, 7, '#fff'); noGlow(); }
   ctx.restore();
   circle(-228, 162, 26, '#1a1a22', 6);
   // torso rojo con paneles negros
@@ -265,7 +271,7 @@ function drawWolverine(t, o = {}) {
 
 // ---------------- DOCTOR DOOM ----------------
 function drawDoom(t, o = {}) {
-  const eyes = o.eyes ?? 1;
+  const eyes = (o.eyes ?? 1) * (0.85 + 0.15 * Math.sin(t * 12));
   // capucha y manto
   cel('M -330 620 C -300 360 -220 260 -150 200 L 150 200 C 220 260 300 360 330 620 Z', '#1D4A2A', '#0B2414', '#3E7A4C', { dx: -20, dy: 10, hatch: 'rgba(0,0,0,0.3)' });
   // hombreras metálicas

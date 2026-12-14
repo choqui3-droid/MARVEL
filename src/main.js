@@ -11,11 +11,13 @@ function setup(data, total) {
     sost: wordTime('sosteniendo'), vivir: wordTime('vivir'), colisionan: wordTime('colisionan'), incursion: wordTime('Incursión'),
     destruye: wordTime('destruye'), magia: wordTime('magia'), grieta: wordTime('grieta'), deadpool: wordTime('Deadpool'),
     wolverine: wordTime('Wolverine'), desde: wordTime('desde'), notar: wordTime('notar'), grieta2: wordTime('grieta', 2),
-    guarda: wordTime('Guarda'), iron: wordTime('Iron'),
+    guarda: wordTime('Guarda'), iron: wordTime('Iron'), porque: wordTime('Porque'),
   };
+  EV.porqueEnd = data.words.at(-1).e + 0.25;
   // límites de escena alineados con los actos de la narración
   BOUNDS = [0, A[2].start - 0.2, A[4].start - 0.2, A[5].start - 0.2, A[6].start - 0.2, A[7].start - 0.2, TOTAL];
   EV.scene3 = BOUNDS[2]; EV.scene4 = BOUNDS[3]; EV.scene6 = BOUNDS[5];
+  HITS = buildHits(data.words, TOTAL); POPS = buildPops();
   // grupos de subtítulos (máx. 3 palabras / 16 caracteres, corte en pausas)
   let g = null;
   data.words.forEach((w, i) => {
@@ -25,7 +27,7 @@ function setup(data, total) {
     g.words.push(w);
   });
   GROUPS.forEach((g, i) => { g.s = g.words[0].s - 0.05; const nx = GROUPS[i + 1]; g.e = nx && nx.words[0].s - g.words.at(-1).e < 0.7 ? nx.words[0].s - 0.05 : g.words.at(-1).e + 0.35; });
-  return { bounds: BOUNDS, ev: EV, groups: GROUPS.length };
+  return { bounds: BOUNDS, ev: EV, groups: GROUPS.length, total: TOTAL, hits: HITS, pops: POPS.map(p => ({ type: p.type, t: p.t, scene: p.scene, word: p.word || null })) };
 }
 
 function sceneAt(t) { for (let i = 0; i < 6; i++) if (t < BOUNDS[i + 1]) return i; return 5; }
@@ -35,6 +37,12 @@ function drawPanelScene(i, T) {
   ctx.save(); ctx.translate(PANEL.x, PANEL.y);
   ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
   SCENES[i].fn(lt, d, T);
+  crossBolts(i, T);
+  drawPops(i, T);
+  // flash de impacto blanco/verde al entrar en la escena y en golpes fuertes
+  const fl = T - BOUNDS[i];
+  if (i > 0 && fl >= 0 && fl < 0.22) { ctx.fillStyle = (i % 2 ? 'rgba(0,255,136,' : 'rgba(255,255,255,') + (0.85 * (1 - fl / 0.22)) + ')'; ctx.fillRect(0, 0, PW, PH); }
+  for (const h of HITS) { const k = T - h.t; if (h.a >= 1 && k >= 0 && k < 0.12) { ctx.fillStyle = `rgba(255,255,255,${0.45 * (1 - k / 0.12)})`; ctx.fillRect(0, 0, PW, PH); } }
   // trama halftone + viñeta
   ctx.fillStyle = halftonePattern(); ctx.fillRect(0, 0, PW, PH);
   const v = ctx.createRadialGradient(PW / 2, PH / 2, PH * 0.35, PW / 2, PH / 2, PH * 0.85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
@@ -96,6 +104,7 @@ function subtitles(T, si) {
 }
 
 function renderFrame(T) {
+  CUR_T = T;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; noGlow();
   const si = sceneAt(T);
   // fondo general (sin contenido fuera de la zona segura)
@@ -113,7 +122,7 @@ function renderFrame(T) {
   // panel principal con transición de página
   const rot = [-0.012, 0.01, -0.008, 0.012, -0.01, 0.008][si];
   ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.translate(14, 16); ctx.fillRect(PANEL.x - 12, PANEL.y - 12, PW + 24, PH + 24); ctx.restore();
-  const TR = 0.45; let flip = null;
+  const TR = 0.3; let flip = null;
   ctx.save(); ctx.beginPath(); ctx.rect(PANEL.x - 24, PANEL.y - 24, PW + 48, PH + 48); ctx.clip();
   for (let b = 1; b < 6; b++) { const tb = BOUNDS[b]; if (T >= tb - 0.05 && T < tb - 0.05 + TR) flip = { from: b - 1, k: (T - (tb - 0.05)) / TR }; }
   ctx.save(); ctx.translate(PANEL.x + PW / 2, PANEL.y + PH / 2); ctx.rotate(rot); ctx.translate(-PANEL.x - PW / 2, -PANEL.y - PH / 2);

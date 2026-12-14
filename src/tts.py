@@ -1,12 +1,14 @@
-"""Genera voz.mp3 con edge-tts (es-MX-JorgeNeural, +8%, -2Hz) por actos,
-une con pausas dramáticas de 0.35 s y guarda tiempos por palabra en words.json."""
+"""Genera voz.mp3 con edge-tts (es-MX-JorgeNeural, +18%, -2Hz) por actos, los une
+sin pausas y elimina con FFmpeg (silenceremove) todo silencio mayor a 0.15 s.
+Los tiempos por palabra se re-mapean con silencedetect y se guardan en words.json."""
 import asyncio, json, subprocess, os, sys
 import ssl, edge_tts, edge_tts.communicate as _ec
 # Confiar en el CA del sistema/proxy si existe
 if os.path.exists("/root/.ccr/ca-bundle.crt"):
     _ec.SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 
-VOICE, RATE, PITCH, PAUSE = "es-MX-JorgeNeural", "+8%", "-2Hz", 0.35
+VOICE, RATE, PITCH, PAUSE = "es-MX-JorgeNeural", "+18%", "-2Hz", 0.0
+MAXSIL, KEEP, THR = 0.15, 0.04, "-40dB"
 ACTS = [
  "Si vas a entrar al cine a ver Avengers: Doomsday y llevas años sin seguir las películas de Marvel, quédate porque en estas 3 partes te resumo absolutamente todo lo que necesitas entender.",
  "Parte 1: Cómo se rompió el multiverso.",
@@ -48,15 +50,56 @@ async def main():
         acts.append({"act": i, "start": round(t,3), "end": round(t+d,3)})
         wavs.append(wav)
         t += d + PAUSE
-    subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi","-i","anullsrc=r=48000:cl=mono","-t",str(PAUSE),f"{OUT}/pause.wav"], check=True)
     with open(f"{OUT}/list.txt","w") as f:
-        for i, w in enumerate(wavs):
-            f.write(f"file '{os.path.abspath(w)}'\n")
-            if i < len(wavs)-1: f.write(f"file '{os.path.abspath(OUT)}/pause.wav'\n")
-    subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",f"{OUT}/list.txt","-c:a","pcm_s16le",f"{OUT}/voz.wav"], check=True)
+        for w in wavs: f.write(f"file '{os.path.abspath(w)}'\n")
+    raw = f"{OUT}/voz_raw.wav"
+    subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",f"{OUT}/list.txt","-c:a","pcm_s16le",raw], check=True)
+    # 1) detectar silencios > 0.15 s para re-mapear los tiempos
+    log = subprocess.run(["ffmpeg","-i",raw,"-af",f"silencedetect=noise={THR}:d={MAXSIL}","-f","null","-"],capture_output=True,text=True).stderr
+    import re
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    sil = list(zip(st, en))
+    # 2) eliminar los silencios con FFmpeg silenceremove (deja KEEP s de respiro)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af",
+        f"silenceremove=start_periods=1:start_threshold={THR}:stop_periods=-1:stop_duration={MAXSIL - 0.05:.2f}:stop_threshold={THR}:stop_silence={KEEP}:detection=rms:window=0.01",
+        "-c:a","pcm_s16le",f"{OUT}/voz.wav"], check=True)
+    # re-mapeo exacto a nivel de muestra: silenceremove sólo borra tramos, el resto queda idéntico
+    import numpy as np
+    from scipy.io import wavfile
+    _, A = wavfile.read(raw); _, Bv = wavfile.read(f"{OUT}/voz.wav")
+    segs, i_, j_, n = [], 0, 0, 256
+    while j_ < len(Bv):
+        # longitud de coincidencia desde (i_, j_)
+        m = min(len(A) - i_, len(Bv) - j_)
+        eq = A[i_:i_ + m] == Bv[j_:j_ + m]
+        bad = np.flatnonzero(~eq)
+        L = m if len(bad) == 0 else bad[0]
+        if L > 0: segs.append((i_, j_, L)); i_ += L; j_ += L; continue
+        # buscar el siguiente punto del original donde continúa el recortado
+        tgt = Bv[j_:j_ + n]; cand = np.flatnonzero(A[i_:] == tgt[0]) + i_
+        for c in cand:
+            if np.array_equal(A[c:c + len(tgt)], tgt): i_ = c; break
+        else: raise SystemExit("no se pudo alinear el audio")
+    SR_ = 48000
+    def remap(t):
+        x = t * SR_
+        for a0, b0, L in segs:
+            if x < a0: return b0 / SR_   # cae en un silencio borrado
+            if x < a0 + L: return (b0 + x - a0) / SR_
+        return len(Bv) / SR_
+    lg = subprocess.run(["ffmpeg","-i",f"{OUT}/voz.wav","-af",f"silencedetect=noise={THR}:d=0.03","-f","null","-"],capture_output=True,text=True).stderr
+    gb = [float(x) for x in re.findall(r"silence_duration: ([\d.]+)", lg)]
+    print("segmentos", len(segs), "| silencio más largo restante:", max(gb or [0]))
+    for w in allw: w["s"], w["e"] = round(remap(w["s"]),3), round(remap(w["e"]),3)
+    for a in acts: a["start"], a["end"] = round(remap(a["start"]),3), round(remap(a["end"]),3)
+    total = dur(f"{OUT}/voz.wav")
+    expect = remap(dur(raw))
+    if abs(expect - total) > 0.08: print("AVISO: desajuste del mapa", expect, total)
+    print(f"original {dur(raw):.2f}s, silencios {len(sil)}, final {total:.2f}s, esperado por mapa {expect:.2f}s")
     subprocess.run(["ffmpeg","-y","-v","error","-i",f"{OUT}/voz.wav","-b:a","192k",f"{OUT}/voz.mp3"], check=True)
-    json.dump({"words": allw, "acts": acts, "total": dur(f"{OUT}/voz.wav")}, open(f"{OUT}/words.json","w"), ensure_ascii=False, indent=1)
-    print("total", dur(f"{OUT}/voz.wav"), "words", len(allw))
+    json.dump({"words": allw, "acts": acts, "total": total}, open(f"{OUT}/words.json","w"), ensure_ascii=False, indent=1)
+    print("total", total, "words", len(allw))
     for a in acts: print(a)
 
 asyncio.run(main())
