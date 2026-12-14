@@ -1,0 +1,992 @@
+{
+ "total": 69.65,
+ "voice_end": 63.05,
+ "words": [
+  {
+   "text": "Todo",
+   "raw": "Todo",
+   "start": 1.8,
+   "end": 1.935
+  },
+  {
+   "text": "lo",
+   "raw": "lo",
+   "start": 1.947,
+   "end": 2.046
+  },
+  {
+   "text": "que",
+   "raw": "que",
+   "start": 2.057,
+   "end": 2.157
+  },
+  {
+   "text": "debes",
+   "raw": "debes",
+   "start": 2.168,
+   "end": 2.411
+  },
+  {
+   "text": "saber",
+   "raw": "saber",
+   "start": 2.422,
+   "end": 2.677
+  },
+  {
+   "text": "antes",
+   "raw": "antes",
+   "start": 2.688,
+   "end": 2.953
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 2.964,
+   "end": 3.031
+  },
+  {
+   "text": "ver",
+   "raw": "ver",
+   "start": 3.042,
+   "end": 3.197
+  },
+  {
+   "text": "Avengers",
+   "raw": "Avengers:",
+   "start": 3.208,
+   "end": 3.705
+  },
+  {
+   "text": "Doomsday",
+   "raw": "Doomsday,",
+   "start": 4.4,
+   "end": 4.853
+  },
+  {
+   "text": "Parte",
+   "raw": "Parte",
+   "start": 5.049,
+   "end": 5.336
+  },
+  {
+   "text": "3",
+   "raw": "3:",
+   "start": 5.348,
+   "end": 5.69
+  },
+  {
+   "text": "los",
+   "raw": "los",
+   "start": 6.413,
+   "end": 6.568
+  },
+  {
+   "text": "héroes",
+   "raw": "héroes",
+   "start": 6.579,
+   "end": 6.833
+  },
+  {
+   "text": "que",
+   "raw": "que",
+   "start": 6.844,
+   "end": 6.955
+  },
+  {
+   "text": "regresan",
+   "raw": "regresan",
+   "start": 6.966,
+   "end": 7.43
+  },
+  {
+   "text": "para",
+   "raw": "para",
+   "start": 7.441,
+   "end": 7.641
+  },
+  {
+   "text": "la",
+   "raw": "la",
+   "start": 7.652,
+   "end": 7.729
+  },
+  {
+   "text": "guerra",
+   "raw": "guerra",
+   "start": 7.74,
+   "end": 8.006
+  },
+  {
+   "text": "más",
+   "raw": "más",
+   "start": 8.017,
+   "end": 8.26
+  },
+  {
+   "text": "grande",
+   "raw": "grande",
+   "start": 8.271,
+   "end": 8.559
+  },
+  {
+   "text": "del",
+   "raw": "del",
+   "start": 8.57,
+   "end": 8.725
+  },
+  {
+   "text": "cine",
+   "raw": "cine.",
+   "start": 8.736,
+   "end": 9.068
+  },
+  {
+   "text": "Con",
+   "raw": "Con",
+   "start": 9.785,
+   "end": 9.951
+  },
+  {
+   "text": "Doctor",
+   "raw": "Doctor",
+   "start": 9.962,
+   "end": 10.261
+  },
+  {
+   "text": "Doom",
+   "raw": "Doom",
+   "start": 10.272,
+   "end": 10.449
+  },
+  {
+   "text": "amenazando",
+   "raw": "amenazando",
+   "start": 10.46,
+   "end": 10.991
+  },
+  {
+   "text": "con",
+   "raw": "con",
+   "start": 11.002,
+   "end": 11.135
+  },
+  {
+   "text": "destruir",
+   "raw": "destruir",
+   "start": 11.146,
+   "end": 11.588
+  },
+  {
+   "text": "las",
+   "raw": "las",
+   "start": 11.599,
+   "end": 11.765
+  },
+  {
+   "text": "últimas",
+   "raw": "últimas",
+   "start": 11.776,
+   "end": 12.163
+  },
+  {
+   "text": "tierras",
+   "raw": "tierras",
+   "start": 12.174,
+   "end": 12.484
+  },
+  {
+   "text": "del",
+   "raw": "del",
+   "start": 12.495,
+   "end": 12.595
+  },
+  {
+   "text": "multiverso",
+   "raw": "multiverso,",
+   "start": 12.606,
+   "end": 13.192
+  },
+  {
+   "text": "el",
+   "raw": "el",
+   "start": 13.418,
+   "end": 13.561
+  },
+  {
+   "text": "universo",
+   "raw": "universo",
+   "start": 13.573,
+   "end": 14.004
+  },
+  {
+   "text": "ya",
+   "raw": "ya",
+   "start": 14.015,
+   "end": 14.148
+  },
+  {
+   "text": "no",
+   "raw": "no",
+   "start": 14.159,
+   "end": 14.28
+  },
+  {
+   "text": "tiene",
+   "raw": "tiene",
+   "start": 14.292,
+   "end": 14.524
+  },
+  {
+   "text": "un",
+   "raw": "un",
+   "start": 14.535,
+   "end": 14.657
+  },
+  {
+   "text": "solo",
+   "raw": "solo",
+   "start": 14.668,
+   "end": 14.878
+  },
+  {
+   "text": "equipo",
+   "raw": "equipo,",
+   "start": 14.889,
+   "end": 15.254
+  },
+  {
+   "text": "sino",
+   "raw": "sino",
+   "start": 15.497,
+   "end": 15.741
+  },
+  {
+   "text": "tres",
+   "raw": "tres",
+   "start": 15.752,
+   "end": 15.984
+  },
+  {
+   "text": "frentes",
+   "raw": "frentes",
+   "start": 15.995,
+   "end": 16.36
+  },
+  {
+   "text": "distintos",
+   "raw": "distintos.",
+   "start": 16.371,
+   "end": 16.991
+  },
+  {
+   "text": "Primero",
+   "raw": "Primero,",
+   "start": 18.424,
+   "end": 18.855
+  },
+  {
+   "text": "Sam",
+   "raw": "Sam",
+   "start": 19.1,
+   "end": 19.288
+  },
+  {
+   "text": "Wilson",
+   "raw": "Wilson,",
+   "start": 19.299,
+   "end": 19.686
+  },
+  {
+   "text": "el",
+   "raw": "el",
+   "start": 19.933,
+   "end": 20.054
+  },
+  {
+   "text": "nuevo",
+   "raw": "nuevo",
+   "start": 20.065,
+   "end": 20.32
+  },
+  {
+   "text": "Capitán",
+   "raw": "Capitán",
+   "start": 20.331,
+   "end": 20.718
+  },
+  {
+   "text": "América",
+   "raw": "América,",
+   "start": 20.729,
+   "end": 21.183
+  },
+  {
+   "text": "intenta",
+   "raw": "intenta",
+   "start": 21.396,
+   "end": 21.85
+  },
+  {
+   "text": "reunir",
+   "raw": "reunir",
+   "start": 21.861,
+   "end": 22.226
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 22.237,
+   "end": 22.281
+  },
+  {
+   "text": "una",
+   "raw": "una",
+   "start": 22.292,
+   "end": 22.48
+  },
+  {
+   "text": "nueva",
+   "raw": "nueva",
+   "start": 22.491,
+   "end": 22.746
+  },
+  {
+   "text": "generación",
+   "raw": "generación",
+   "start": 22.757,
+   "end": 23.277
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 23.288,
+   "end": 23.354
+  },
+  {
+   "text": "Vengadores",
+   "raw": "Vengadores",
+   "start": 23.365,
+   "end": 23.896
+  },
+  {
+   "text": "junto",
+   "raw": "junto",
+   "start": 23.907,
+   "end": 24.139
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 24.15,
+   "end": 24.173
+  },
+  {
+   "text": "Spider-Man",
+   "raw": "Spider-Man,",
+   "start": 24.184,
+   "end": 24.737
+  },
+  {
+   "text": "Doctor",
+   "raw": "Doctor",
+   "start": 24.947,
+   "end": 25.246
+  },
+  {
+   "text": "Strange",
+   "raw": "Strange",
+   "start": 25.257,
+   "end": 25.6
+  },
+  {
+   "text": "y",
+   "raw": "y",
+   "start": 25.611,
+   "end": 25.677
+  },
+  {
+   "text": "Thor",
+   "raw": "Thor.",
+   "start": 25.688,
+   "end": 25.998
+  },
+  {
+   "text": "Segundo",
+   "raw": "Segundo,",
+   "start": 27.691,
+   "end": 28.222
+  },
+  {
+   "text": "desde",
+   "raw": "desde",
+   "start": 28.479,
+   "end": 28.7
+  },
+  {
+   "text": "las",
+   "raw": "las",
+   "start": 28.711,
+   "end": 28.833
+  },
+  {
+   "text": "sombras",
+   "raw": "sombras",
+   "start": 28.844,
+   "end": 29.176
+  },
+  {
+   "text": "entran",
+   "raw": "entran",
+   "start": 29.187,
+   "end": 29.463
+  },
+  {
+   "text": "los",
+   "raw": "los",
+   "start": 29.474,
+   "end": 29.596
+  },
+  {
+   "text": "Thunderbolts",
+   "raw": "Thunderbolts,",
+   "start": 29.607,
+   "end": 30.204
+  },
+  {
+   "text": "un",
+   "raw": "un",
+   "start": 30.484,
+   "end": 30.55
+  },
+  {
+   "text": "grupo",
+   "raw": "grupo",
+   "start": 30.561,
+   "end": 30.827
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 30.838,
+   "end": 30.915
+  },
+  {
+   "text": "antihéroes",
+   "raw": "antihéroes",
+   "start": 30.926,
+   "end": 31.38
+  },
+  {
+   "text": "liderado",
+   "raw": "liderado",
+   "start": 31.391,
+   "end": 31.822
+  },
+  {
+   "text": "por",
+   "raw": "por",
+   "start": 31.834,
+   "end": 31.988
+  },
+  {
+   "text": "Yelena",
+   "raw": "Yelena",
+   "start": 31.999,
+   "end": 32.32
+  },
+  {
+   "text": "Belova",
+   "raw": "Belova",
+   "start": 32.331,
+   "end": 32.741
+  },
+  {
+   "text": "y",
+   "raw": "y",
+   "start": 32.752,
+   "end": 32.829
+  },
+  {
+   "text": "Bucky",
+   "raw": "Bucky",
+   "start": 32.84,
+   "end": 33.117
+  },
+  {
+   "text": "Barnes",
+   "raw": "Barnes,",
+   "start": 33.128,
+   "end": 33.482
+  },
+  {
+   "text": "acompañados",
+   "raw": "acompañados",
+   "start": 33.714,
+   "end": 34.389
+  },
+  {
+   "text": "por",
+   "raw": "por",
+   "start": 34.4,
+   "end": 34.544
+  },
+  {
+   "text": "Sentry",
+   "raw": "Sentry,",
+   "start": 34.555,
+   "end": 34.953
+  },
+  {
+   "text": "uno",
+   "raw": "uno",
+   "start": 35.231,
+   "end": 35.374
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 35.386,
+   "end": 35.474
+  },
+  {
+   "text": "los",
+   "raw": "los",
+   "start": 35.485,
+   "end": 35.607
+  },
+  {
+   "text": "seres",
+   "raw": "seres",
+   "start": 35.618,
+   "end": 35.916
+  },
+  {
+   "text": "más",
+   "raw": "más",
+   "start": 35.928,
+   "end": 36.127
+  },
+  {
+   "text": "poderosos",
+   "raw": "poderosos",
+   "start": 36.138,
+   "end": 36.647
+  },
+  {
+   "text": "jamás",
+   "raw": "jamás",
+   "start": 36.658,
+   "end": 36.967
+  },
+  {
+   "text": "creados",
+   "raw": "creados.",
+   "start": 36.978,
+   "end": 37.509
+  },
+  {
+   "text": "Y",
+   "raw": "Y",
+   "start": 39.263,
+   "end": 39.384
+  },
+  {
+   "text": "tercero",
+   "raw": "tercero,",
+   "start": 39.395,
+   "end": 39.86
+  },
+  {
+   "text": "desde",
+   "raw": "desde",
+   "start": 40.107,
+   "end": 40.35
+  },
+  {
+   "text": "otro",
+   "raw": "otro",
+   "start": 40.361,
+   "end": 40.593
+  },
+  {
+   "text": "universo",
+   "raw": "universo",
+   "start": 40.604,
+   "end": 41.058
+  },
+  {
+   "text": "cruzan",
+   "raw": "cruzan",
+   "start": 41.069,
+   "end": 41.39
+  },
+  {
+   "text": "los",
+   "raw": "los",
+   "start": 41.401,
+   "end": 41.545
+  },
+  {
+   "text": "X-Men",
+   "raw": "X-Men",
+   "start": 41.556,
+   "end": 41.865
+  },
+  {
+   "text": "clásicos",
+   "raw": "clásicos,",
+   "start": 41.876,
+   "end": 42.43
+  },
+  {
+   "text": "listos",
+   "raw": "listos",
+   "start": 42.662,
+   "end": 43.016
+  },
+  {
+   "text": "para",
+   "raw": "para",
+   "start": 43.027,
+   "end": 43.182
+  },
+  {
+   "text": "defender",
+   "raw": "defender",
+   "start": 43.193,
+   "end": 43.613
+  },
+  {
+   "text": "su",
+   "raw": "su",
+   "start": 43.624,
+   "end": 43.757
+  },
+  {
+   "text": "realidad",
+   "raw": "realidad",
+   "start": 43.768,
+   "end": 44.233
+  },
+  {
+   "text": "cueste",
+   "raw": "cueste",
+   "start": 44.244,
+   "end": 44.564
+  },
+  {
+   "text": "lo",
+   "raw": "lo",
+   "start": 44.576,
+   "end": 44.664
+  },
+  {
+   "text": "que",
+   "raw": "que",
+   "start": 44.675,
+   "end": 44.775
+  },
+  {
+   "text": "cueste",
+   "raw": "cueste.",
+   "start": 44.786,
+   "end": 45.195
+  },
+  {
+   "text": "Todos",
+   "raw": "Todos",
+   "start": 47.348,
+   "end": 47.625
+  },
+  {
+   "text": "estos",
+   "raw": "estos",
+   "start": 47.636,
+   "end": 47.912
+  },
+  {
+   "text": "mundos",
+   "raw": "mundos",
+   "start": 47.924,
+   "end": 48.255
+  },
+  {
+   "text": "van",
+   "raw": "van",
+   "start": 48.266,
+   "end": 48.399
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 48.41,
+   "end": 48.455
+  },
+  {
+   "text": "chocar",
+   "raw": "chocar",
+   "start": 48.466,
+   "end": 48.764
+  },
+  {
+   "text": "en",
+   "raw": "en",
+   "start": 48.775,
+   "end": 48.864
+  },
+  {
+   "text": "un",
+   "raw": "un",
+   "start": 48.875,
+   "end": 48.974
+  },
+  {
+   "text": "mismo",
+   "raw": "mismo",
+   "start": 48.986,
+   "end": 49.284
+  },
+  {
+   "text": "campo",
+   "raw": "campo",
+   "start": 49.295,
+   "end": 49.583
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 49.594,
+   "end": 49.671
+  },
+  {
+   "text": "batalla",
+   "raw": "batalla",
+   "start": 49.682,
+   "end": 50.047
+  },
+  {
+   "text": "contra",
+   "raw": "contra",
+   "start": 50.059,
+   "end": 50.346
+  },
+  {
+   "text": "un",
+   "raw": "un",
+   "start": 50.357,
+   "end": 50.49
+  },
+  {
+   "text": "enemigo",
+   "raw": "enemigo",
+   "start": 50.501,
+   "end": 50.921
+  },
+  {
+   "text": "que",
+   "raw": "que",
+   "start": 50.932,
+   "end": 51.054
+  },
+  {
+   "text": "conoce",
+   "raw": "conoce",
+   "start": 51.065,
+   "end": 51.441
+  },
+  {
+   "text": "cada",
+   "raw": "cada",
+   "start": 51.452,
+   "end": 51.696
+  },
+  {
+   "text": "debilidad",
+   "raw": "debilidad",
+   "start": 51.707,
+   "end": 52.16
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 52.171,
+   "end": 52.249
+  },
+  {
+   "text": "los",
+   "raw": "los",
+   "start": 52.26,
+   "end": 52.404
+  },
+  {
+   "text": "Vengadores",
+   "raw": "Vengadores.",
+   "start": 52.415,
+   "end": 53.045
+  },
+  {
+   "text": "Ya",
+   "raw": "Ya",
+   "start": 55.199,
+   "end": 55.353
+  },
+  {
+   "text": "estás",
+   "raw": "estás",
+   "start": 55.364,
+   "end": 55.663
+  },
+  {
+   "text": "listo",
+   "raw": "listo",
+   "start": 55.674,
+   "end": 55.973
+  },
+  {
+   "text": "para",
+   "raw": "para",
+   "start": 55.984,
+   "end": 56.15
+  },
+  {
+   "text": "entrar",
+   "raw": "entrar",
+   "start": 56.161,
+   "end": 56.482
+  },
+  {
+   "text": "al",
+   "raw": "al",
+   "start": 56.493,
+   "end": 56.581
+  },
+  {
+   "text": "cine",
+   "raw": "cine.",
+   "start": 56.592,
+   "end": 56.924
+  },
+  {
+   "text": "Sígueme",
+   "raw": "Sígueme",
+   "start": 57.637,
+   "end": 58.069
+  },
+  {
+   "text": "porque",
+   "raw": "porque",
+   "start": 58.08,
+   "end": 58.345
+  },
+  {
+   "text": "en",
+   "raw": "en",
+   "start": 58.356,
+   "end": 58.412
+  },
+  {
+   "text": "los",
+   "raw": "los",
+   "start": 58.423,
+   "end": 58.556
+  },
+  {
+   "text": "próximos",
+   "raw": "próximos",
+   "start": 58.567,
+   "end": 58.998
+  },
+  {
+   "text": "videos",
+   "raw": "videos",
+   "start": 59.009,
+   "end": 59.363
+  },
+  {
+   "text": "resumimos",
+   "raw": "resumimos",
+   "start": 59.374,
+   "end": 59.883
+  },
+  {
+   "text": "en",
+   "raw": "en",
+   "start": 59.894,
+   "end": 60.005
+  },
+  {
+   "text": "2",
+   "raw": "2",
+   "start": 60.016,
+   "end": 60.278
+  },
+  {
+   "text": "partes",
+   "raw": "partes",
+   "start": 60.298,
+   "end": 60.58
+  },
+  {
+   "text": "cada",
+   "raw": "cada",
+   "start": 60.591,
+   "end": 60.823
+  },
+  {
+   "text": "película",
+   "raw": "película",
+   "start": 60.834,
+   "end": 61.299
+  },
+  {
+   "text": "clave",
+   "raw": "clave",
+   "start": 61.31,
+   "end": 61.587
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 61.598,
+   "end": 61.697
+  },
+  {
+   "text": "Marvel",
+   "raw": "Marvel.",
+   "start": 61.708,
+   "end": 62.084
+  },
+  {
+   "text": "Porque",
+   "raw": "Porque...",
+   "start": 62.708,
+   "end": 63.05
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 17.707
+  },
+  {
+   "start": 17.707,
+   "end": 26.845
+  },
+  {
+   "start": 26.845,
+   "end": 38.386
+  },
+  {
+   "start": 38.386,
+   "end": 46.272
+  },
+  {
+   "start": 46.272,
+   "end": 54.122
+  },
+  {
+   "start": 54.122,
+   "end": 69.65
+  }
+ ]
+}
