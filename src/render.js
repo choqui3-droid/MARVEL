@@ -5,9 +5,11 @@ const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 const FPS = 30;
 const root = path.resolve(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'build/words.json'), 'utf8'));
+const BUILD = path.join(root, process.env.BUILD || 'build');
+const PAGE = path.join(root, process.env.PAGE || 'src/index.html');
+const data = JSON.parse(fs.readFileSync(path.join(BUILD, process.env.WORDS || 'words.json'), 'utf8'));
 const TAIL = 5.5; // cierre 'CONTINUARÁ...' tras la última palabra
-const TOTAL = parseFloat(process.env.TOTAL || (data.total + TAIL).toFixed(3));
+const TOTAL = parseFloat(process.env.TOTAL || (data.total + (data.tail ?? TAIL)).toFixed(3));
 
 (async () => {
   const [mode, out, ...args] = process.argv.slice(2);
@@ -15,10 +17,10 @@ const TOTAL = parseFloat(process.env.TOTAL || (data.total + TAIL).toFixed(3));
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('PAGE ERROR', e); process.exit(1); });
   page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto('file://' + path.join(root, 'src/index.html'));
+  await page.goto('file://' + PAGE);
   if (!(await page.evaluate(() => window.fontsReady()))) throw new Error('fonts');
   const info = await page.evaluate(([d, t]) => window.setup(d, t), [data, TOTAL]);
-  if (mode === 'info') { fs.writeFileSync(path.join(root, 'build/schedule.json'), JSON.stringify(info, null, 1)); console.log('total', TOTAL, 'hits', info.hits.length, 'pops', info.pops.length, 'bounds', info.bounds.map(b => b.toFixed(2)).join(' ')); await browser.close(); return; }
+  if (mode === 'info') { fs.writeFileSync(path.join(BUILD, 'schedule.json'), JSON.stringify(info, null, 1)); console.log('total', TOTAL, 'bounds', info.bounds.map(b => b.toFixed(2)).join(' '), info.beats ? 'beats ' + info.beats.map(b => b.toFixed(2)).join(' ') : ''); await browser.close(); return; }
   const shot = async t => { await page.evaluate(t => window.renderFrame(t), t); return page.screenshot({ type: 'png', omitBackground: false }); };
   if (mode === 'stills') {
     fs.mkdirSync(out, { recursive: true });

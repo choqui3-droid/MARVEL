@@ -4,7 +4,8 @@ from PIL import Image
 V = sys.argv[1] if len(sys.argv) > 1 else 'marvel_doomsday_parte1.mp4'; W, H = 1080, 1920
 PFX = sys.argv[2] if len(sys.argv) > 2 else ''
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', V]))
-print(f'Duración: {dur:.2f} s ->', 'OK (> 63 s, monetizable)' if 63 < dur <= 90 else 'FUERA DE RANGO')
+lo, hi = (float(x) for x in (sys.argv[4] if len(sys.argv) > 4 else '63,90').split(','))
+print(f'Duración: {dur:.2f} s ->', f'OK ({lo:g}-{hi:g} s)' if lo <= dur <= hi else 'FUERA DE RANGO')
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
 fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W)
 out = np.ones((H, W), bool); out[300:1380, 120:930] = False

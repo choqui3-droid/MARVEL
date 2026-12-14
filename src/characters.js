@@ -284,7 +284,8 @@ function drawDoom(t, o = {}) {
   // broche dorado
   for (const s of [-1, 1]) { circle(s * 110, 236, 20, '#C9A227', 5); circle(s * 110, 236, 8, '#7d6212'); }
   strokeP('M -90 240 Q 0 270 90 240', '#C9A227', 6);
-  // máscara de acero
+  // máscara de acero (o.maskY: desplazamiento para la animación de cierre)
+  ctx.save(); ctx.translate(0, o.maskY || 0);
   const mask = P('M -88 -120 C -82 -152 82 -152 88 -120 L 94 30 C 90 92 60 138 0 148 C -60 138 -90 92 -94 30 Z');
   ctx.save(); ctx.clip(mask);
   const g = ctx.createLinearGradient(-90, -150, 90, 150); g.addColorStop(0, '#E8EEF3'); g.addColorStop(0.35, '#A5AFB9'); g.addColorStop(0.7, '#66707B'); g.addColorStop(1, '#2C333A');
@@ -307,6 +308,7 @@ function drawDoom(t, o = {}) {
   ctx.strokeStyle = '#5b646e'; ctx.lineWidth = 3; ctx.beginPath(); for (let x = -36; x <= 36; x += 12) { ctx.moveTo(x, 73); ctx.lineTo(x, 85); } ctx.stroke();
   // remaches
   for (const [x, y] of [[-78, -100], [78, -100], [-84, -10], [84, -10], [-80, 50], [80, 50], [-56, 110], [56, 110], [0, -100]]) { circle(x, y, 5, '#D6DCE2', 2.5); }
+  ctx.restore();
 }
 
 // Puño metálico con energía verde

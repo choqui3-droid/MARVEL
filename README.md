@@ -35,3 +35,21 @@ cd .. && python3 src/qa.py marvel_doomsday_parte1_v2.mp4 v2_
 
 ## Zonas seguras
 Todo se dibuja recortado a X 120–930, Y 300–1380. Etiqueta superior en Y = 350, escenario en Y 480–1100, subtítulos en Y = 1220.
+
+---
+
+# Parte 2/3: Los 4 Fantásticos y el nuevo Doctor Doom
+
+**`marvel_doomsday_parte2.mp4`**: 69.3 s, 1080x1920 @ 30 fps, con ritmo equilibrado (paneos suaves, zoom progresivo y un corte limpio cada 4–5 s).
+
+| Paso | Comando / archivo |
+|---|---|
+| Voz (+13 %, −2 Hz, silencios > 0.25 s eliminados con `silenceremove`) | `python3 src/tts.py build_p2 --script src/p2/guion_parte2.json --rate=+13% --maxsil 0.25` |
+| Respiros no hablados (entrada 2.5 s, 1.25 s entre actos, cierre 6.5 s) | `python3 src/p2/arrange.py build_p2` |
+| Ilustración y escenas | `src/p2/index.html`, `chars2.js`, `scenes2.js`, `main2.js` (más `src/lib.js` y `src/characters.js`) |
+| Programa de escenas | `BUILD=build_p2 PAGE=src/p2/index.html WORDS=words_final.json node src/render.js info x` |
+| Sonido: pulso al 10 % de la voz, máscara metálica, whoosh | `python3 src/p2/sfx2.py build_p2` |
+| Render | igual que la Parte 1, con las mismas variables `BUILD/PAGE/WORDS` |
+| QA | `python3 src/qa.py marvel_doomsday_parte2.mp4 p2_ '<capturas>' 68,78` |
+
+Nota: con el texto exacto a +13 %, la voz dura 52.8 s. La duración de 68–78 s se alcanza con respiros cubiertos por música y efectos (entrada, transiciones y cierre), sin bajar la velocidad de la voz.

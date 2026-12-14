@@ -20,7 +20,14 @@ ACTS = [
  "Ahora mismo, el multiverso está fracturado, sin un equipo de Vengadores que lo proteja... y desde otra realidad, alguien acaba de notar esa grieta.",
  "Guarda este video y entra a ver la Parte 2, donde te explico quién es el nuevo villano con el rostro de Iron Man. Porque...",
 ]
-OUT = sys.argv[1] if len(sys.argv) > 1 else "build"
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("out", nargs="?", default="build")
+_ap.add_argument("--script", help="JSON con la lista de actos (por defecto: guion de la Parte 1)")
+_ap.add_argument("--rate", default=RATE); _ap.add_argument("--maxsil", type=float, default=MAXSIL)
+_args = _ap.parse_args()
+OUT, RATE, MAXSIL = _args.out, _args.rate, _args.maxsil
+if _args.script: ACTS = json.load(open(_args.script, encoding="utf-8"))
 
 def dur(p):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]).decode())

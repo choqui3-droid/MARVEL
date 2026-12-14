@@ -1,0 +1,91 @@
+"""Sintetizadores de SFX compartidos (extraídos de sfx.py) para la Parte 2."""
+import numpy as np
+from scipy import signal
+SR = 48000
+rng = np.random.default_rng(11)
+def tt(d): return np.arange(int(d * SR)) / SR
+def env(n, a, r, curve=4):
+    t = np.arange(n) / SR; e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-curve * np.maximum(0, t - a) / max(r, 1e-4)); return e
+def bp(x, lo, hi, order=4): return signal.sosfilt(signal.butter(order, [lo, hi], 'bandpass', fs=SR, output='sos'), x)
+def lp(x, f, order=4): return signal.sosfilt(signal.butter(order, f, 'lowpass', fs=SR, output='sos'), x)
+def hp(x, f, order=4): return signal.sosfilt(signal.butter(order, f, 'highpass', fs=SR, output='sos'), x)
+def _put_unused(x, t0, g=1.0, pan=0.0):
+    i = int(t0 * SR); x = x[:max(0, N - i)]
+    if i < 0 or len(x) == 0: return
+    gl, gr = g * np.sqrt((1 - pan) / 2), g * np.sqrt((1 + pan) / 2)
+    L[i:i + len(x)] += x * gl; R[i:i + len(x)] += x * gr
+def norm(x): return x / (np.max(np.abs(x)) + 1e-9)
+
+# --- sonidos base ---
+def whoosh(d=0.6, f0=300, f1=4000):
+    n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / SR
+    # barrido de filtro + crujido de papel
+    out = np.zeros(n); seg = 512
+    for s in range(0, n, seg):
+        k = s / n; fc = f0 * (f1 / f0) ** (np.sin(np.pi * k) ** 0.7)
+        out[s:s + seg] = bp(x[max(0, s - 2048):s + seg], fc * 0.6, min(fc * 1.6, 20000), 2)[-len(out[s:s + seg]):]
+    crackle = hp(rng.standard_normal(n) * (rng.random(n) > 0.985), 2500) * 0.6
+    return norm(out * np.sin(np.pi * t / d) ** 1.5 + crackle * np.sin(np.pi * t / d))
+
+def boom(d=2.5, f=48, noise=0.6):
+    t = tt(d); fr = f * (1 + 1.5 * np.exp(-t * 18))
+    s = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(len(t), 0.005, d * 0.5, 3)
+    nz = lp(rng.standard_normal(len(t)), 900) * env(len(t), 0.002, 0.5, 5) * noise
+    return norm(np.tanh(2.2 * (s + nz)))
+
+def thunder(d=2.8):
+    t = tt(d); x = lp(rng.standard_normal(len(t)), 500) * env(len(t), 0.02, d * 0.6, 3)
+    cr = hp(rng.standard_normal(len(t)), 1500) * env(len(t), 0.001, 0.15, 6) * 0.5
+    return norm(x + cr)
+
+def shimmer(d=2.0, base=880):
+    t = tt(d); x = np.zeros(len(t))
+    for i, m in enumerate([1, 1.5, 2.01, 2.99, 4.02, 5.1]):
+        x += np.sin(2 * np.pi * base * m * t + 2 * np.sin(2 * np.pi * 6 * t)) / (i + 1) * (0.6 + 0.4 * np.sin(2 * np.pi * (3 + i) * t))
+    rise = np.sin(2 * np.pi * np.cumsum(200 + 1800 * (t / d) ** 2) / SR) * 0.3
+    return norm((x + rise) * env(len(t), d * 0.3, d * 0.5, 2.5))
+
+def energy_hum(d, f=55):
+    t = tt(d); x = sum(np.sin(2 * np.pi * f * h * t + 0.3 * np.sin(2 * np.pi * 0.7 * t)) / h for h in (1, 2, 3, 5))
+    x += 0.25 * bp(rng.standard_normal(len(t)), 200, 900, 2)
+    fade = np.minimum(1, np.minimum(t / 0.8, (d - t) / 0.8))
+    return norm(x * fade)
+
+def metal_ring(d=1.6, base=2300, swipe=True):
+    t = tt(d); x = np.zeros(len(t))
+    for m, a in [(1, 1), (1.47, .7), (2.09, .5), (2.76, .4), (3.53, .3), (4.4, .2)]:
+        x += a * np.sin(2 * np.pi * base * m * t) * np.exp(-t * (3 + m * 1.5))
+    if swipe: x += 1.2 * hp(rng.standard_normal(len(t)), 3000) * env(len(t), 0.03, 0.12, 6)
+    return norm(x)
+
+def snikt():
+    out = np.zeros(int(1.4 * SR))
+    for k, (dt, b) in enumerate([(0, 3100), (0.035, 3500), (0.07, 2900)]):
+        x = metal_ring(1.2, b, swipe=True); i = int(dt * SR); out[i:i + len(x)] += x[:len(out) - i]
+    click = boom(0.25, 140, 1.0) * 0.6
+    out[:len(click)] += click
+    return norm(out)
+
+def shatter(d=1.5):
+    out = np.zeros(int(d * SR))
+    for _ in range(40):
+        i = int(rng.random() ** 2 * d * 0.7 * SR); x = metal_ring(0.5, 2500 + rng.random() * 5000, swipe=False) * (0.2 + rng.random() * 0.5)
+        out[i:i + len(x)] += x[:len(out) - i]
+    out += hp(rng.standard_normal(len(out)), 2000) * env(len(out), 0.002, 0.3, 5) * 0.8
+    return norm(out)
+
+def crackle(d=1.5, dens=0.02):
+    n = int(d * SR); x = rng.standard_normal(n) * (rng.random(n) < dens)
+    x = hp(x, 1200) + 0.5 * bp(rng.standard_normal(n), 3000, 9000, 2) * (rng.random(n) < 0.3)
+    return norm(x * np.minimum(1, np.minimum(np.arange(n) / (0.05 * SR), (n - np.arange(n)) / (0.3 * SR))))
+
+def rumble(d=3.5):
+    t = tt(d); x = lp(rng.standard_normal(len(t)), 160) * (t / d) ** 2
+    x += 0.4 * np.sin(2 * np.pi * np.cumsum(30 + 40 * t / d) / SR) * (t / d)
+    return norm(x)
+
+def tear(d=1.2):
+    t = tt(d); x = bp(rng.standard_normal(len(t)), 600, 5000, 2) * (rng.random(len(t)) < 0.5)
+    sweep = np.sin(2 * np.pi * np.cumsum(1500 * np.exp(-t * 2.5) + 80) / SR) * 0.5
+    return norm((x + sweep) * env(len(t), 0.02, d * 0.6, 3))
+
